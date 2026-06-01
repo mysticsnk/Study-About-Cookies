@@ -1,0 +1,27 @@
+--- Завдання ---
+
+1. Session cookie (видалиться при закритті браузера, доступна тільки для HTTPS, недоступна JavaScript):
+
+Set-Cookie: sessionid=abc123; HttpOnly; Secure; SameSite=Strict
+
+2. Persistent cookie для всього домена (дійсна 30 днів):
+
+Set-Cookie: darkTheme=true; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000; Domain=example.com
+
+3. Cookie тільки для шляху /api (дійсна 1 день):
+
+Set-Cookie: darkTheme=true; HttpOnly; Secure; SameSite=Strict; Max-Age=86400; Domain=example.com; Path=/api
+
+4. Cross-site cookie для аналітики (дійсна 1 рік, доступна з усіх доменів):
+
+Між-сайтові кукіси не існують, це би зламало правила безпеки.
+
+--- Питання ---
+
+1. Який атрибут впливає на безпеку cookie? 
+
+На безпеку кукі впливають в основному 3 атрибути: HttpOnly; Secure; Strict;
+
+2. Якщо встановити Path=/api, то cookie буде відправлена на /api/users? Чому?
+
+Буде, тому що /api/users це під-дорога /api.
